@@ -1,0 +1,12 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<div class="card">
+  <h2>Room Code</h2>
+  <h1>{{ room.code }}</h1>
+  <p>Waiting for Player 2...</p>
+</div>
+
+<script>
+setInterval(()=>location.reload(),2000);
+</script>

@@ -1,0 +1,12 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<h2>Quiz Finished</h2>
+
+{% if timeup %}
+<p>⏱ Time is up!</p>
+{% endif %}
+
+<h3>Your Final Score: {{ score }}</h3>
+
+<a href="{% url 'dashboard' %}">Go Home</a>

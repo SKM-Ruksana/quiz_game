@@ -1,0 +1,26 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<div class="table-box">
+  <h2>Leaderboard</h2>
+  <table>
+    <tr>
+      <th>Player</th>
+      <th>Score</th>
+    </tr>
+    {% for s in scores %}
+    <tr>
+      <td>{{ s.user.username }}</td>
+      <td>{{ s.score }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  {% if winner %}
+    <h3>Winner: {{ winner }}</h3>
+  {% else %}
+    <p>Waiting for other player...</p>
+  {% endif %}
+
+  <a href="{% url 'dashboard' %}">Go Home</a>
+</div>

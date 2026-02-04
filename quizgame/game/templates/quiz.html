@@ -1,0 +1,51 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<div class="card">
+  <div class="timer" id="timer"></div>
+  <div class="score">Score: {{ score }}</div>
+
+  <h3>Question {{ index }}/15</h3>
+  <form method="post" id="quizForm">
+    {% csrf_token %}
+    <p>{{ question.question }}</p>
+
+    <label class="option">
+      <input type="radio" name="answer" value="{{ question.option1 }}" required>
+      {{ question.option1 }}
+    </label>
+
+    <label class="option">
+      <input type="radio" name="answer" value="{{ question.option2 }}">
+      {{ question.option2 }}
+    </label>
+
+    <label class="option">
+      <input type="radio" name="answer" value="{{ question.option3 }}">
+      {{ question.option3 }}
+    </label>
+
+    <label class="option">
+      <input type="radio" name="answer" value="{{ question.option4 }}">
+      {{ question.option4 }}
+    </label>
+
+    <button type="submit">Next</button>
+  </form>
+</div>
+
+<script>
+let timeLeft = parseInt("{{ remaining_time|default:0 }}");
+
+let timerEl = document.getElementById("timer");
+
+setInterval(()=>{
+  let m = Math.floor(timeLeft/60);
+  let s = timeLeft%60;
+  timerEl.innerText = `Time Left: ${m}:${s<10?'0':''}${s}`;
+  if(timeLeft<=0){
+    document.getElementById("quizForm").submit();
+  }
+  timeLeft--;
+},1000);
+</script>

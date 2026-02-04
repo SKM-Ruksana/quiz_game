@@ -1,0 +1,11 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<div class="card">
+  <h2>Join Room</h2>
+  <form method="post">
+    {% csrf_token %}
+    <input type="text" name="code" placeholder="Enter Room Code" required>
+    <button type="submit">Join</button>
+  </form>
+</div>
